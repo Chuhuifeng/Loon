@@ -1,69 +1,102 @@
 # Loon 分流规则
 
-个人 Loon 分流规则维护仓库。只存放**分流规则**，不包含节点订阅链接、UUID、MITM 证书等任何敏感信息。
+个人 Loon 分流规则的唯一来源。所有分流都放在本仓库，不依赖第三方订阅。
+仓库只存放**分流规则**，不包含节点订阅链接、UUID、MITM 证书等任何敏感信息。
 
 ## 设计原则
 
-分流按四类归属，每类一个明确策略组，不把规则一股脑丢给兜底：
+按「国内直连 / 国外代理」两条主线拆分，再对三类特殊流量单独指定出口：
 
-| 类别 | 策略组 | 目标 |
+| 类别 | 出口 | 说明 |
 |---|---|---|
-| 直连 | `DIRECT` | 国内应用、Apple/Microsoft 系统服务、国内 AI |
-| 主代理 | `兜底后备策略` | 未分类的境外流量，url-test 自动选延迟最低地区 |
-| 流媒体 | `流媒体` | YouTube / TikTok / Spotify，url-test(香港, 台湾, 新国) |
-| 海外 AI | `AI-海外` | OpenAI / Anthropic / Gemini，url-test(美国, 日本, 新国) |
+| 局域网、保留地址 | `DIRECT` | 内网、回环、组播、Apple 定位校验 |
+| 系统服务、国内 AI | `DIRECT` | iCloud 推送、Outlook 邮件、豆包 / DeepSeek |
+| 流媒体 | `流媒体` | 港 / 台 / 新 / 日 出口，便于解锁 |
+| 海外 AI | `AI-海外` | 美 / 日 / 新 出口，刻意排除港台降低风控 |
+| Telegram | `电报` | 港 / 新 / 日 出口 |
+| 国内流量 | `DIRECT` | 11 万条国内域名 + `GEOIP,CN` 兜底 |
+| 其余境外流量 | `境外代理` | 六地区 url-test，自动选延迟最低 |
 
-`AI-海外` 刻意排除香港和台湾出口，降低风控概率。
+规则按文件顺序匹配，因此订阅顺序必须是：**私有地址 → 系统服务 → 流媒体 → 海外 AI → 电报 → 国内直连 → 国外通用 → FINAL**。
+国内直连排在流媒体 / AI / 电报之后，避免国内域名表抢占境外服务。
 
 ## 目录
 
 ```
 rules/
-├── apple-direct.lsr    Apple 推送 / iCloud / Apple Music API 直连
-├── ms-direct.lsr       Outlook / Hotmail / Live 直连
-├── ai-overseas.lsr     海外 AI 服务 → AI-海外
-└── ai-cn.lsr           国内 AI（豆包 / 元宝）→ DIRECT
+├── private.lsr        局域网 / 保留地址 / Apple 定位校验（反模拟定位漂移）
+├── local-direct.lsr   iCloud 推送、Outlook 邮件、国内大模型直连
+├── streaming.lsr      YouTube / Netflix / Disney+ / Spotify / TikTok
+├── ai-overseas.lsr    OpenAI / Claude / Gemini
+├── telegram.lsr       Telegram
+├── cn.lsr             国内域名全量 + GEOIP,CN 兜底
+└── global.lsr         国外常用服务
 ```
+
+每个文件内部已逐行写好策略，订阅时**不要**再加 `policy=` 参数，否则会覆盖全部规则。
 
 ## 在 Loon 中订阅
 
-在配置文件的 `[Remote Rule]` 段加入：
+`[Remote Rule]` 段按以下顺序添加（顺序即优先级）：
 
 ```
-https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/apple-direct.lsr, enabled=true
-https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/ms-direct.lsr, enabled=true
+https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/private.lsr, enabled=true
+https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/local-direct.lsr, enabled=true
+https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/streaming.lsr, enabled=true
 https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/ai-overseas.lsr, enabled=true
-https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/ai-cn.lsr, enabled=true
+https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/telegram.lsr, enabled=true
+https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/cn.lsr, enabled=true
+https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/global.lsr, enabled=true
 ```
 
-> 用 jsDelivr 而不是 `raw.githubusercontent.com`：后者在国内网络下经常返回 503（实测），
-> jsDelivr 走 CDN 可稳定拉取。jsDelivr 有缓存，更新后若未刷新可加 `?v=时间戳` 强制穿透。
+用 jsDelivr 而不是 `raw.githubusercontent.com`：后者在国内网络下经常返回 503（实测），
+jsDelivr 走 CDN 可稳定拉取。jsDelivr 有缓存，更新后若未刷新可加 `?v=时间戳` 强制穿透。
 
-不要加 `policy=` 参数——每个文件内部已逐行指定策略，加了会覆盖全部规则。
+## 需要的策略组
 
-## 策略组定义
-
-订阅规则前，配置里需先存在同名策略组：
+订阅前配置里需存在同名策略组：
 
 ```
-流媒体   = url-test,香港节点,台湾节点,新国节点,interval = 60,tolerance = 50
-AI-海外  = url-test,美国节点,日本节点,新国节点,interval = 60,tolerance = 50
-兜底后备策略 = url-test,香港自动策略,台湾自动策略,日本自动策略,韩国自动策略,新国自动策略,美国自动策略,interval = 60,tolerance = 50
+香港 = url-test,香港节点,interval = 120,tolerance = 50
+台湾 = url-test,台湾节点,interval = 120,tolerance = 50
+日本 = url-test,日本节点,interval = 120,tolerance = 50
+韩国 = url-test,韩国节点,interval = 120,tolerance = 50
+新加坡 = url-test,新国节点,interval = 120,tolerance = 20
+美国 = url-test,美国节点,interval = 120,tolerance = 50
+境外代理 = url-test,香港,台湾,日本,韩国,新加坡,美国,interval = 120,tolerance = 50
+流媒体 = url-test,香港,台湾,新加坡,日本,interval = 120,tolerance = 50
+AI-海外 = url-test,美国,日本,新加坡,interval = 120,tolerance = 50
+电报 = url-test,香港,新加坡,日本,interval = 120,tolerance = 50
 ```
 
-## 这些规则解决的实际问题
+`[Rule]` 段只需要一行：
 
-均来自真实请求记录（Loon MCP 采集），不是凭经验猜的：
+```
+FINAL,境外代理
+```
 
-| 现象 | 证据 | 处理 |
-|---|---|---|
-| Apple 推送变慢 | `gateway.icloud.com` 经香港 60.9s | 移入 `apple-direct.lsr` |
-| Outlook 收信慢 | `m.hotmail.com` 经香港 125.6s，17 次被 QUIC 阻断 | 移入 `ms-direct.lsr` |
-| 境外站点失败 | `api.ipify.org` 命中 `IP-CIDR,172.64.0.0/13,DIRECT` 后 failed | Cloudflare 订阅策略由 DIRECT 改为代理 |
-| 国内 AI 绕路 | 豆包 / 元宝无解锁需求却被兜底策略覆盖 | 移入 `ai-cn.lsr` |
+地区节点过滤器（`[Remote Filter]`）按节点名匹配，不在本仓库范围内。
+
+## 数据来源
+
+`streaming.lsr`、`ai-overseas.lsr`、`telegram.lsr`、`global.lsr`、`cn.lsr` 的域名与 IP 段
+来自 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)，
+合并去重后逐行固化为本仓库自有格式，因此不再需要订阅第三方。
+
+`private.lsr` 的局域网段同样来自该项目，并补充了保留地址与 Apple 定位校验拦截：
+
+Apple 的 `gs-loc.apple.com` 会在联网时校验真实位置，长距离虚拟定位会被拉回，
+拦截后不影响 Apple 地图正常使用。
 
 ## 维护
 
 改规则 = 改这里 → 提交 → Loon 自动拉取更新。
+
+同步上游黑名单时重新生成文件：
+
+```bash
+# 下载上游 → 追加策略 → 覆盖 rules/
+python3 tools/build.py
+```
 
 新增规则前先确认：该域名在国内直连是否可用、是否有地区解锁需求、是否属于系统级长连接服务。

@@ -1,12 +1,54 @@
-# 海外 AI 服务 → AI-海外 策略组
-# 策略组建议：url-test(美国节点, 日本节点, 新国节点)
-# 说明：避开香港/台湾出口，降低 OpenAI / Anthropic 的风控概率。
-DOMAIN-SUFFIX,openai.com,AI-海外
+# 海外 AI：OpenAI / Claude / Gemini
+# 来源：blackmatrix7 ios_rule_script（合并去重）
+# 策略组 AI-海外 只含美国 / 日本 / 新加坡出口，规避港台节点风控
+DOMAIN,browser-intake-datadoghq.com,AI-海外
+DOMAIN,chat.openai.com.cdn.cloudflare.net,AI-海外
+DOMAIN,openai-api.arkoselabs.com,AI-海外
+DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,AI-海外
+DOMAIN,openaicomproductionae4b.blob.core.windows.net,AI-海外
+DOMAIN,production-openaicom-storage.azureedge.net,AI-海外
+DOMAIN,static.cloudflareinsights.com,AI-海外
+DOMAIN-SUFFIX,ai.com,AI-海外
+DOMAIN-SUFFIX,algolia.net,AI-海外
+DOMAIN-SUFFIX,api.statsig.com,AI-海外
+DOMAIN-SUFFIX,auth0.com,AI-海外
 DOMAIN-SUFFIX,chatgpt.com,AI-海外
+DOMAIN-SUFFIX,chatgpt.livekit.cloud,AI-海外
+DOMAIN-SUFFIX,client-api.arkoselabs.com,AI-海外
+DOMAIN-SUFFIX,events.statsigapi.net,AI-海外
+DOMAIN-SUFFIX,featuregates.org,AI-海外
+DOMAIN-SUFFIX,host.livekit.cloud,AI-海外
+DOMAIN-SUFFIX,identrust.com,AI-海外
+DOMAIN-SUFFIX,intercom.io,AI-海外
+DOMAIN-SUFFIX,intercomcdn.com,AI-海外
+DOMAIN-SUFFIX,launchdarkly.com,AI-海外
 DOMAIN-SUFFIX,oaistatic.com,AI-海外
 DOMAIN-SUFFIX,oaiusercontent.com,AI-海外
+DOMAIN-SUFFIX,observeit.net,AI-海外
+DOMAIN-SUFFIX,openai.com,AI-海外
+DOMAIN-SUFFIX,openaiapi-site.azureedge.net,AI-海外
+DOMAIN-SUFFIX,openaicom.imgix.net,AI-海外
+DOMAIN-SUFFIX,segment.io,AI-海外
+DOMAIN-SUFFIX,sentry.io,AI-海外
+DOMAIN-SUFFIX,stripe.com,AI-海外
+DOMAIN-SUFFIX,turn.livekit.cloud,AI-海外
+DOMAIN-KEYWORD,openai,AI-海外
+IP-ASN,20473,AI-海外,no-resolve
+IP-CIDR,24.199.123.28/32,AI-海外,no-resolve
+IP-CIDR,64.23.132.171/32,AI-海外,no-resolve
+DOMAIN,cdn.usefathom.com,AI-海外
 DOMAIN-SUFFIX,anthropic.com,AI-海外
 DOMAIN-SUFFIX,claude.ai,AI-海外
-DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI-海外
+DOMAIN,ai.google.dev,AI-海外
+DOMAIN,alkalimakersuite-pa.clients6.google.com,AI-海外
+DOMAIN,makersuite.google.com,AI-海外
+DOMAIN-SUFFIX,bard.google.com,AI-海外
+DOMAIN-SUFFIX,deepmind.com,AI-海外
+DOMAIN-SUFFIX,deepmind.google,AI-海外
 DOMAIN-SUFFIX,gemini.google.com,AI-海外
-DOMAIN-SUFFIX,aistudio.google.com,AI-海外
+DOMAIN-SUFFIX,generativeai.google,AI-海外
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,AI-海外
+DOMAIN-SUFFIX,apis.google.com,AI-海外
+DOMAIN-KEYWORD,colab,AI-海外
+DOMAIN-KEYWORD,developerprofiles,AI-海外
+DOMAIN-KEYWORD,generativelanguage,AI-海外

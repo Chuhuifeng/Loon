@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""从 blackmatrix7/ios_rule_script 拉取规则，合并去重后生成本仓库的 .lsr。
+
+用法：python3 tools/build.py
+输出：rules/*.lsr（直接覆盖）
+"""
+import os
+import re
+import urllib.request
+
+UPSTREAM = "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RULES_DIR = os.path.join(ROOT, "rules")
+CACHE = os.path.join(ROOT, ".cache")
+
+SOURCES = {
+    "Lan": "Lan/Lan.list",
+    "ChinaMax": "ChinaMax/ChinaMax_Domain.list",
+    "YouTube": "YouTube/YouTube.list",
+    "Netflix": "Netflix/Netflix.list",
+    "Disney": "Disney/Disney.list",
+    "Spotify": "Spotify/Spotify.list",
+    "TikTok": "TikTok/TikTok.list",
+    "OpenAI": "OpenAI/OpenAI.list",
+    "Claude": "Claude/Claude.list",
+    "Gemini": "Gemini/Gemini.list",
+    "Telegram": "Telegram/Telegram.list",
+    "Global": "Global/Global.list",
+}
+
+
+def download():
+    os.makedirs(CACHE, exist_ok=True)
+    for name, path in SOURCES.items():
+        dst = os.path.join(CACHE, name + ".list")
+        with urllib.request.urlopen(f"{UPSTREAM}/{path}", timeout=60) as r:
+            data = r.read()
+        with open(dst, "wb") as f:
+            f.write(data)
+        print(f"下载 {name}.list（{data.count(chr(10).encode())} 行）")
+
+
+def load(name):
+    """返回去掉注释和空行的规则行。"""
+    rows = []
+    with open(os.path.join(CACHE, name + ".list"), encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith("#"):
+                rows.append(line)
+    return rows
+
+
+def to_lsr(rows, policy):
+    """给每条规则追加策略；已有 no-resolve 时插在策略之后。"""
+    out = []
+    for r in rows:
+        parts = r.split(",")
+        if parts[-1].strip().lower() == "no-resolve":
+            out.append(",".join(parts[:-1]) + "," + policy + ",no-resolve")
+        else:
+            out.append(r + "," + policy)
+    return out
+
+
+def dedup(rows):
+    seen = set()
+    res = []
+    for r in rows:
+        parts = r.split(",")
+        key = (parts[0].upper() + "," + parts[1].lower()) if len(parts) > 1 else r
+        if key in seen:
+            continue
+        seen.add(key)
+        res.append(r)
+    return res
+
+
+def write(fname, header, rows):
+    os.makedirs(RULES_DIR, exist_ok=True)
+    with open(os.path.join(RULES_DIR, fname), "w", encoding="utf-8") as f:
+        f.write("\n".join(header) + "\n")
+        f.write("\n".join(rows) + "\n")
+    print(f"生成 {fname}：{len(rows)} 条")
+
+
+def build():
+    # 1. 局域网 / 保留地址 / Apple 定位校验
+    private = [
+        "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
+        "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+        "IP-CIDR,169.254.0.0/16,DIRECT,no-resolve",
+        "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",
+        "IP-CIDR,224.0.0.0/4,DIRECT,no-resolve",
+        "IP-CIDR,28.0.0.0/8,DIRECT,no-resolve",
+        "IP-CIDR,198.18.0.0/15,DIRECT,no-resolve",
+        "DOMAIN,gs-loc.apple.com,REJECT",
+        "DOMAIN,gs-loc-cn.apple.com,REJECT",
+    ]
+    write("private.lsr",
+          ["# 局域网 / 保留地址 / Apple 定位校验",
+           "# 来源：blackmatrix7 Lan.list + 手工补充",
+           "# 反定位漂移：拦截 Apple 网络定位校验，避免模拟定位被拉回"],
+          dedup(private + to_lsr(load("Lan"), "DIRECT")))
+
+    # 2. 系统服务与国内 AI 直连
+    direct = [
+        "DOMAIN-SUFFIX,icloud.com,DIRECT",
+        "DOMAIN-SUFFIX,push.apple.com,DIRECT",
+        "DOMAIN,amp-api-edge.apps.apple.com,DIRECT",
+        "DOMAIN-SUFFIX,hotmail.com,DIRECT",
+        "DOMAIN-SUFFIX,outlook.com,DIRECT",
+        "DOMAIN,outlook.office365.com,DIRECT",
+        "DOMAIN-SUFFIX,live.com,DIRECT",
+        "DOMAIN-SUFFIX,doubao.com,DIRECT",
+        "DOMAIN-SUFFIX,zijieapi.com,DIRECT",
+        "DOMAIN-SUFFIX,volces.com,DIRECT",
+        "DOMAIN-SUFFIX,deepseek.com,DIRECT",
+        "DOMAIN-SUFFIX,moonshot.cn,DIRECT",
+        "DOMAIN-SUFFIX,bigmodel.cn,DIRECT",
+    ]
+    write("local-direct.lsr",
+          ["# 系统服务与国内 AI 直连",
+           "# Apple 推送 / iCloud / Apple Music API、Outlook 邮件、国内大模型"],
+          dedup(direct))
+
+    # 3. 流媒体
+    stream = []
+    for name in ["YouTube", "Netflix", "Disney", "Spotify", "TikTok"]:
+        stream += load(name)
+    write("streaming.lsr",
+          ["# 流媒体：YouTube / Netflix / Disney+ / Spotify / TikTok",
+           "# 来源：blackmatrix7 ios_rule_script（合并去重）"],
+          dedup(to_lsr(stream, "流媒体")))
+
+    # 4. 海外 AI
+    ai = []
+    for name in ["OpenAI", "Claude", "Gemini"]:
+        ai += load(name)
+    write("ai-overseas.lsr",
+          ["# 海外 AI：OpenAI / Claude / Gemini",
+           "# 来源：blackmatrix7 ios_rule_script（合并去重）",
+           "# 策略组 AI-海外 只含美国 / 日本 / 新加坡出口，规避港台节点风控"],
+          dedup(to_lsr(ai, "AI-海外")))
+
+    # 5. 电报
+    write("telegram.lsr",
+          ["# Telegram",
+           "# 来源：blackmatrix7 ios_rule_script"],
+          dedup(to_lsr(load("Telegram"), "电报")))
+
+    # 6. 国内直连：域名全量 + GEOIP 兜底
+    cn_raw = []
+    for line in load("ChinaMax"):
+        if re.match(r"^[A-Z-]+(,[A-Z-]+)?,", line):
+            cn_raw.append(line)
+        else:
+            cn_raw.append("DOMAIN-SUFFIX," + line.lstrip("."))
+    write("cn.lsr",
+          ["# 国内流量直连",
+           "# 域名：blackmatrix7 ChinaMax_Domain 全量；末行 GEOIP,CN 兜底未收录的国内 IP",
+           "# 本文件应排在流媒体 / AI / 电报之后，避免抢占境外服务"],
+          dedup(to_lsr(cn_raw, "DIRECT")) + ["GEOIP,CN,DIRECT"])
+
+    # 7. 国外通用
+    write("global.lsr",
+          ["# 国外常用服务",
+           "# 来源：blackmatrix7 ios_rule_script Global.list"],
+          dedup(to_lsr(load("Global"), "境外代理")))
+
+
+if __name__ == "__main__":
+    download()
+    build()

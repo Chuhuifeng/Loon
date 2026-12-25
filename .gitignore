@@ -2,3 +2,6 @@
 *.lcf
 *.conf
 .DS_Store
+
+# 上游下载缓存
+.cache/
