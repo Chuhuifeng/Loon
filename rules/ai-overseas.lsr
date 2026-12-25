@@ -1,0 +1,12 @@
+# 海外 AI 服务 → AI-海外 策略组
+# 策略组建议：url-test(美国节点, 日本节点, 新国节点)
+# 说明：避开香港/台湾出口，降低 OpenAI / Anthropic 的风控概率。
+DOMAIN-SUFFIX,openai.com,AI-海外
+DOMAIN-SUFFIX,chatgpt.com,AI-海外
+DOMAIN-SUFFIX,oaistatic.com,AI-海外
+DOMAIN-SUFFIX,oaiusercontent.com,AI-海外
+DOMAIN-SUFFIX,anthropic.com,AI-海外
+DOMAIN-SUFFIX,claude.ai,AI-海外
+DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI-海外
+DOMAIN-SUFFIX,gemini.google.com,AI-海外
+DOMAIN-SUFFIX,aistudio.google.com,AI-海外

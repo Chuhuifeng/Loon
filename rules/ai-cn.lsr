@@ -1,0 +1,5 @@
+# 国内 AI 服务直连
+# 说明：豆包 / 元宝等国内 AI 走代理会明显变慢，且无解锁收益。
+#       长连接时长（90–250s）属于流式响应，不是延迟问题。
+DOMAIN-SUFFIX,doubao.com,DIRECT
+DOMAIN-SUFFIX,zijieapi.com,DIRECT

@@ -1,0 +1,6 @@
+# Apple 系统服务直连
+# 原因：APNs 推送网关 / iCloud 同步 / Apple Music API 走境外节点会出现
+#       推送延迟（实测 gateway.icloud.com 经香港节点 60.9s）与耗电。
+DOMAIN-SUFFIX,icloud.com,DIRECT
+DOMAIN-SUFFIX,push.apple.com,DIRECT
+DOMAIN,amp-api-edge.apps.apple.com,DIRECT

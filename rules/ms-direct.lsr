@@ -1,0 +1,5 @@
+# Microsoft 邮件与推送直连
+# 原因：m.hotmail.com 经香港节点实测 125.6s，且 QUIC 被阻断导致反复回退。
+DOMAIN-SUFFIX,hotmail.com,DIRECT
+DOMAIN-SUFFIX,outlook.com,DIRECT
+DOMAIN-SUFFIX,live.com,DIRECT
