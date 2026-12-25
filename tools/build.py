@@ -140,7 +140,9 @@ def build():
            "DOMAIN-SUFFIX,itunes.com,DIRECT",
            "DOMAIN-SUFFIX,mzstatic.com,DIRECT",
            "DOMAIN-SUFFIX,apple-dns.net,DIRECT",
-           "DOMAIN-SUFFIX,cdn-apple.com,DIRECT"])
+           "DOMAIN-SUFFIX,cdn-apple.com,DIRECT",
+           "DOMAIN-SUFFIX,icloud-content.com,DIRECT",
+           "DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT"])
 
     # 3. 流媒体
     # 上游 TikTok 列表含 snssdk.com（抖音 / 今日头条的国内域名，国内应直连），
