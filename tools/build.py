@@ -133,7 +133,7 @@ def build():
     # 2b. Apple 全系域名直连
     # 单独成文件：time.apple.com、weather-edge.apple.com 等未收录在国内域名表，
     # 会被 GEOIP,CN 判为境外而绕代理，这里整域直连。
-    write("apple-direct.lsr",
+    write("apple.lsr",
           ["# Apple 全系域名直连",
            "# 国内可直连 Apple 服务，走代理反而更慢"],
           ["DOMAIN-SUFFIX,apple.com,DIRECT",
