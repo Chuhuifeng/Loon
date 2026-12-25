@@ -1,0 +1,5 @@
+# 国内补充直连
+# cn.lsr 只覆盖 blackmatrix7 ChinaMax 收录的域名，以下为实测遗漏项：
+#   amazonaws.com.cn  AWS 中国区（cn-north-1）S3 / API，属国内服务，
+#                     GEOIP 判定为境外会被误送代理。
+DOMAIN-SUFFIX,amazonaws.com.cn,DIRECT
