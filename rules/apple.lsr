@@ -1,0 +1,7 @@
+# Apple 全系域名直连
+# 国内可直连 Apple 服务，走代理反而更慢
+DOMAIN-SUFFIX,apple.com,DIRECT
+DOMAIN-SUFFIX,itunes.com,DIRECT
+DOMAIN-SUFFIX,mzstatic.com,DIRECT
+DOMAIN-SUFFIX,apple-dns.net,DIRECT
+DOMAIN-SUFFIX,cdn-apple.com,DIRECT
