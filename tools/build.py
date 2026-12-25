@@ -115,23 +115,25 @@ def build():
           ["DOMAIN,gs-loc.apple.com,REJECT",
            "DOMAIN,gs-loc-cn.apple.com,REJECT"])
 
-    # 2. 系统服务与国内 AI 直连
-    direct = [
-        "DOMAIN-SUFFIX,hotmail.com,DIRECT",
-        "DOMAIN-SUFFIX,outlook.com,DIRECT",
-        "DOMAIN,outlook.office365.com,DIRECT",
-        "DOMAIN-SUFFIX,live.com,DIRECT",
-        "DOMAIN-SUFFIX,doubao.com,DIRECT",
-        "DOMAIN-SUFFIX,zijieapi.com,DIRECT",
-        "DOMAIN-SUFFIX,volces.com,DIRECT",
-        "DOMAIN-SUFFIX,deepseek.com,DIRECT",
-        "DOMAIN-SUFFIX,moonshot.cn,DIRECT",
-        "DOMAIN-SUFFIX,bigmodel.cn,DIRECT",
-    ]
-    write("local-direct.lsr",
-          ["# 系统服务与国内 AI 直连",
-           "# Outlook 邮件、国内大模型"],
-          dedup(direct))
+    # 2. 微软邮件直连
+    write("ms.lsr",
+          ["# 微软邮件直连（Outlook / Hotmail / Live）",
+           "# 实测经代理反而慢，国内直连更稳"],
+          ["DOMAIN-SUFFIX,hotmail.com,DIRECT",
+           "DOMAIN-SUFFIX,outlook.com,DIRECT",
+           "DOMAIN,outlook.office365.com,DIRECT",
+           "DOMAIN-SUFFIX,live.com,DIRECT"])
+
+    # 2b. 国内 AI 直连
+    write("ai-cn.lsr",
+          ["# 国内 AI 服务直连（豆包 / DeepSeek / 智谱 / Kimi）",
+           "# 与 AI-海外 对称：海外 AI 走代理，国内 AI 走直连"],
+          ["DOMAIN-SUFFIX,doubao.com,DIRECT",
+           "DOMAIN-SUFFIX,zijieapi.com,DIRECT",
+           "DOMAIN-SUFFIX,volces.com,DIRECT",
+           "DOMAIN-SUFFIX,deepseek.com,DIRECT",
+           "DOMAIN-SUFFIX,moonshot.cn,DIRECT",
+           "DOMAIN-SUFFIX,bigmodel.cn,DIRECT"])
 
     # 2b. Apple 全系域名直连（所有 Apple 相关规则集中在此文件）
     # time.apple.com、weather-edge.apple.com、icloud-content.com 等未收录在国内域名表，
@@ -153,14 +155,14 @@ def build():
 
     # 3. 流媒体
     # 上游 TikTok 列表含 snssdk.com（抖音 / 今日头条的国内域名，国内应直连），
-    # 这里剔除，交给 cn-extra.lsr 走 DIRECT，避免抖音接口绕代理。
+    # 这里剔除，交给 cn.lsr 走 DIRECT，避免抖音接口绕代理。
     stream = []
     for name in ["YouTube", "Netflix", "Disney", "Spotify", "TikTok"]:
         stream += [r for r in load(name) if r.strip().lower() != "domain-suffix,snssdk.com"]
     write("streaming.lsr",
           ["# 流媒体：YouTube / Netflix / Disney+ / Spotify / TikTok",
            "# 来源：blackmatrix7 ios_rule_script（合并去重）",
-           "# 已剔除 snssdk.com（抖音/头条国内域名，见 cn-extra.lsr）"],
+           "# 已剔除 snssdk.com（抖音/头条国内域名，见 cn.lsr）"],
           dedup(to_lsr(stream, "流媒体")))
 
     # 4. 海外 AI
@@ -199,8 +201,12 @@ def build():
           ["# 国内流量直连",
            "# 域名：blackmatrix7 ChinaMax_Domain 全量；末行 GEOIP,CN 兜底未收录的国内 IP",
            "# 本文件应排在流媒体 / AI / 电报之后，避免抢占境外服务",
-           "# Apple 域名已剔除，统一见 apple.lsr"],
-          dedup(to_lsr(cn_raw, "DIRECT")) + ["GEOIP,CN,DIRECT"])
+           "# Apple 域名已剔除，统一见 apple.lsr",
+           "# 末尾两条为手工补充：AWS 中国区、抖音/头条接口域名"],
+          dedup(to_lsr(cn_raw, "DIRECT")) + [
+              "DOMAIN-SUFFIX,amazonaws.com.cn,DIRECT",
+              "DOMAIN-SUFFIX,snssdk.com,DIRECT",
+              "GEOIP,CN,DIRECT"])
 
     # 7. 国外通用
     # 上游 Global 里含 USER-AGENT,com.apple.trustd*（Apple 证书信任守护进程），

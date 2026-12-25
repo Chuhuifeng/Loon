@@ -1,0 +1,8 @@
+# 国内 AI 服务直连（豆包 / DeepSeek / 智谱 / Kimi）
+# 与 AI-海外 对称：海外 AI 走代理，国内 AI 走直连
+DOMAIN-SUFFIX,doubao.com,DIRECT
+DOMAIN-SUFFIX,zijieapi.com,DIRECT
+DOMAIN-SUFFIX,volces.com,DIRECT
+DOMAIN-SUFFIX,deepseek.com,DIRECT
+DOMAIN-SUFFIX,moonshot.cn,DIRECT
+DOMAIN-SUFFIX,bigmodel.cn,DIRECT

@@ -1,6 +1,6 @@
 # 流媒体：YouTube / Netflix / Disney+ / Spotify / TikTok
 # 来源：blackmatrix7 ios_rule_script（合并去重）
-# 已剔除 snssdk.com（抖音/头条国内域名，见 cn-extra.lsr）
+# 已剔除 snssdk.com（抖音/头条国内域名，见 cn.lsr）
 DOMAIN-SUFFIX,ggpht.cn,流媒体
 DOMAIN-SUFFIX,ggpht.com,流媒体
 DOMAIN-SUFFIX,googlevideo.com,流媒体

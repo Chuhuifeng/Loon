@@ -1,0 +1,6 @@
+# 微软邮件直连（Outlook / Hotmail / Live）
+# 实测经代理反而慢，国内直连更稳
+DOMAIN-SUFFIX,hotmail.com,DIRECT
+DOMAIN-SUFFIX,outlook.com,DIRECT
+DOMAIN,outlook.office365.com,DIRECT
+DOMAIN-SUFFIX,live.com,DIRECT

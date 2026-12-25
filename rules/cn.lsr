@@ -2,6 +2,7 @@
 # 域名：blackmatrix7 ChinaMax_Domain 全量；末行 GEOIP,CN 兜底未收录的国内 IP
 # 本文件应排在流媒体 / AI / 电报之后，避免抢占境外服务
 # Apple 域名已剔除，统一见 apple.lsr
+# 末尾两条为手工补充：AWS 中国区、抖音/头条接口域名
 DOMAIN-SUFFIX,0.zone,DIRECT
 DOMAIN-SUFFIX,00.net,DIRECT
 DOMAIN-SUFFIX,000.link,DIRECT
@@ -110427,4 +110428,6 @@ DOMAIN-SUFFIX,zb.pzhgd.com,DIRECT
 DOMAIN-SUFFIX,zuikzy.win7i.com,DIRECT
 DOMAIN-SUFFIX,zzlive.zzc-media.com,DIRECT
 DOMAIN-SUFFIX,zzq12345.gearhostpreview.com,DIRECT
+DOMAIN-SUFFIX,amazonaws.com.cn,DIRECT
+DOMAIN-SUFFIX,snssdk.com,DIRECT
 GEOIP,CN,DIRECT
