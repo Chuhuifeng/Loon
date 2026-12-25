@@ -34,7 +34,7 @@ rules/
 ├── apple.lsr          Apple 全系域名直连（10 条）
 ├── private.lsr        局域网 / 保留地址（144 条）
 ├── ms.lsr             微软邮件直连（4 条）
-├── ai-cn.lsr          国内 AI 直连（6 条）
+├── ai-cn-direct.lsr          国内 AI 直连（6 条）
 ├── streaming.lsr      流媒体（1584 条）
 ├── ai-overseas.lsr    海外 AI（51 条）
 ├── telegram.lsr       Telegram（40 条）
@@ -54,7 +54,7 @@ https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/reject.lsr, policy=REJECT
 https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/apple.lsr, policy=DIRECT, tag=Apple直连, enabled=true
 https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/private.lsr, policy=DIRECT, tag=局域网与保留地址, enabled=true
 https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/ms.lsr, policy=DIRECT, tag=微软邮件, enabled=true
-https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/ai-cn.lsr, policy=DIRECT, tag=国内AI, enabled=true
+https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/ai-cn-direct.lsr, policy=DIRECT, tag=国内AI, enabled=true
 https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/streaming.lsr, policy=流媒体, tag=流媒体, enabled=true
 https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/ai-overseas.lsr, policy=AI-海外, tag=AI-海外, enabled=true
 https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/telegram.lsr, policy=电报, tag=电报, enabled=true
