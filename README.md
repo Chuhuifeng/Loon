@@ -10,7 +10,8 @@
 | 类别 | 出口 | 说明 |
 |---|---|---|
 | Apple 定位校验 | `REJECT` | 拦截 `gs-loc`，避免虚拟定位被拉回 |
-| Apple 全系、系统服务、国内 AI | `DIRECT` | 国内可直连，走代理反而更慢 |
+| Apple 全系（集中管理） | `DIRECT` | 全部 Apple 规则集中在 `apple.lsr`，走代理反而更慢 |
+| 系统服务、国内 AI | `DIRECT` | Outlook 邮件、国内大模型 |
 | 流媒体 | `流媒体` | 港 / 台 / 新 / 日 出口，便于解锁 |
 | 海外 AI | `AI-海外` | 美 / 日 / 新 出口，刻意排除港台降低风控 |
 | Telegram | `电报` | 港 / 新 / 日 出口 |
@@ -26,9 +27,9 @@
 ```
 rules/
 ├── reject.lsr         反模拟定位漂移（gs-loc 拦截）
-├── apple.lsr          Apple 全系域名直连
+├── apple.lsr          Apple 全系域名直连（所有 Apple 规则集中于此）
 ├── private.lsr        局域网 / 保留地址
-├── local-direct.lsr   iCloud 推送、Outlook 邮件、国内大模型
+├── local-direct.lsr   Outlook 邮件、国内大模型
 ├── streaming.lsr      YouTube / Netflix / Disney+ / Spotify / TikTok
 ├── ai-overseas.lsr    OpenAI / Claude / Gemini
 ├── telegram.lsr       Telegram
