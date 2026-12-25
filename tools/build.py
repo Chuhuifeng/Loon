@@ -143,12 +143,15 @@ def build():
            "DOMAIN-SUFFIX,cdn-apple.com,DIRECT"])
 
     # 3. 流媒体
+    # 上游 TikTok 列表含 snssdk.com（抖音 / 今日头条的国内域名，国内应直连），
+    # 这里剔除，交给 cn-extra.lsr 走 DIRECT，避免抖音接口绕代理。
     stream = []
     for name in ["YouTube", "Netflix", "Disney", "Spotify", "TikTok"]:
-        stream += load(name)
+        stream += [r for r in load(name) if r.strip().lower() != "domain-suffix,snssdk.com"]
     write("streaming.lsr",
           ["# 流媒体：YouTube / Netflix / Disney+ / Spotify / TikTok",
-           "# 来源：blackmatrix7 ios_rule_script（合并去重）"],
+           "# 来源：blackmatrix7 ios_rule_script（合并去重）",
+           "# 已剔除 snssdk.com（抖音/头条国内域名，见 cn-extra.lsr）"],
           dedup(to_lsr(stream, "流媒体")))
 
     # 4. 海外 AI
