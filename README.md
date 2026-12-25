@@ -75,6 +75,24 @@ AI-海外 = url-test,美国,日本,新加坡,interval = 120,tolerance = 50
 FINAL,境外代理
 ```
 
+## 图标
+
+策略组图标托管在本仓库 `icons/`，源自 [Orz-3/mini](https://github.com/Orz-3/mini) 的 Color 系列，
+统一 108×108，风格一致。同样走 jsDelivr：
+
+```
+img-url = https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/icons/hk.png
+```
+
+| 文件 | 用于 |
+|---|---|
+| `hk.png` `tw.png` `jp.png` `kr.png` `sg.png` `us.png` | 六个地区策略 |
+| `global.png` | 境外代理 |
+| `streaming.png` | 流媒体 |
+| `ai.png` | AI-海外 |
+| `telegram.png` | 电报 |
+| `auto.png` | 兜底后备策略 |
+
 地区节点过滤器（`[Remote Filter]`）按节点名匹配，不在本仓库范围内。
 
 ## 数据来源
