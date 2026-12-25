@@ -27,14 +27,17 @@ rules/
 
 ## 在 Loon 中订阅
 
-在配置文件的 `[Remote Rule]` 段加入（把 `<owner>` 换成实际用户名）：
+在配置文件的 `[Remote Rule]` 段加入：
 
 ```
-https://raw.githubusercontent.com/Chuhuifeng/Loon/main/rules/apple-direct.lsr, enabled=true
-https://raw.githubusercontent.com/Chuhuifeng/Loon/main/rules/ms-direct.lsr, enabled=true
-https://raw.githubusercontent.com/Chuhuifeng/Loon/main/rules/ai-overseas.lsr, enabled=true
-https://raw.githubusercontent.com/Chuhuifeng/Loon/main/rules/ai-cn.lsr, enabled=true
+https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/apple-direct.lsr, enabled=true
+https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/ms-direct.lsr, enabled=true
+https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/ai-overseas.lsr, enabled=true
+https://cdn.jsdelivr.net/gh/Chuhuifeng/Loon@main/rules/ai-cn.lsr, enabled=true
 ```
+
+> 用 jsDelivr 而不是 `raw.githubusercontent.com`：后者在国内网络下经常返回 503（实测），
+> jsDelivr 走 CDN 可稳定拉取。jsDelivr 有缓存，更新后若未刷新可加 `?v=时间戳` 强制穿透。
 
 不要加 `policy=` 参数——每个文件内部已逐行指定策略，加了会覆盖全部规则。
 
