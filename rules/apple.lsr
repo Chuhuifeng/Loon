@@ -1,9 +1,13 @@
-# Apple 全系域名直连
+# Apple 全系域名直连（所有 Apple 相关规则集中于此）
 # 国内可直连 Apple 服务，走代理反而更慢
+# 覆盖：apple.com 全系、推送、iCloud、App Store、Apple Music、iCloud 内容 CDN
 DOMAIN-SUFFIX,apple.com,DIRECT
+DOMAIN-SUFFIX,icloud.com,DIRECT
 DOMAIN-SUFFIX,itunes.com,DIRECT
 DOMAIN-SUFFIX,mzstatic.com,DIRECT
 DOMAIN-SUFFIX,apple-dns.net,DIRECT
 DOMAIN-SUFFIX,cdn-apple.com,DIRECT
 DOMAIN-SUFFIX,icloud-content.com,DIRECT
 DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT
+DOMAIN-SUFFIX,aaplimg.com,DIRECT
+DOMAIN,amp-api-edge.apps.apple.com,DIRECT

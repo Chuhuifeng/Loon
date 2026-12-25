@@ -1,5 +1,6 @@
 # 国外常用服务
 # 来源：blackmatrix7 ios_rule_script Global.list
+# 已剔除 com.apple.trustd（Apple 进程，交 apple.lsr 直连）
 DOMAIN-KEYWORD,amazon,境外代理
 DOMAIN-KEYWORD,avoddashs,境外代理
 DOMAIN-KEYWORD,bbcfmt,境外代理
@@ -80,7 +81,6 @@ USER-AGENT,PayPal*,境外代理
 USER-AGENT,Roam*,境外代理
 USER-AGENT,WhatsApp*,境外代理
 USER-AGENT,battleroyale*,境外代理
-USER-AGENT,com.apple.trustd*,境外代理
 USER-AGENT,hearthstone*,境外代理
 IP-CIDR,1.201.0.0/24,境外代理,no-resolve
 IP-CIDR,101.32.118.0/23,境外代理,no-resolve

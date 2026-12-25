@@ -1,6 +1,7 @@
 # 国内流量直连
 # 域名：blackmatrix7 ChinaMax_Domain 全量；末行 GEOIP,CN 兜底未收录的国内 IP
 # 本文件应排在流媒体 / AI / 电报之后，避免抢占境外服务
+# Apple 域名已剔除，统一见 apple.lsr
 DOMAIN-SUFFIX,0.zone,DIRECT
 DOMAIN-SUFFIX,00.net,DIRECT
 DOMAIN-SUFFIX,000.link,DIRECT
@@ -9227,7 +9228,6 @@ DOMAIN-SUFFIX,aamsmart.com,DIRECT
 DOMAIN-SUFFIX,aamyoe.com,DIRECT
 DOMAIN-SUFFIX,aanroute.net,DIRECT
 DOMAIN-SUFFIX,aapinche.org,DIRECT
-DOMAIN-SUFFIX,aaplimg.com,DIRECT
 DOMAIN-SUFFIX,aardio.com,DIRECT
 DOMAIN-SUFFIX,aarkpbkc.com,DIRECT
 DOMAIN-SUFFIX,aaronlam.xyz,DIRECT
@@ -66533,7 +66533,6 @@ DOMAIN-SUFFIX,mzsemi.com,DIRECT
 DOMAIN-SUFFIX,mzsmn.com,DIRECT
 DOMAIN-SUFFIX,mzsrmyy.com,DIRECT
 DOMAIN-SUFFIX,mzssysmyxgs.com,DIRECT
-DOMAIN-SUFFIX,mzstatic.com,DIRECT
 DOMAIN-SUFFIX,mzsvn.com,DIRECT
 DOMAIN-SUFFIX,mztgame.com,DIRECT
 DOMAIN-SUFFIX,mztspa.com,DIRECT

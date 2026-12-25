@@ -1,8 +1,5 @@
 # 系统服务与国内 AI 直连
-# Apple 推送 / iCloud / Apple Music API、Outlook 邮件、国内大模型
-DOMAIN-SUFFIX,icloud.com,DIRECT
-DOMAIN-SUFFIX,push.apple.com,DIRECT
-DOMAIN,amp-api-edge.apps.apple.com,DIRECT
+# Outlook 邮件、国内大模型
 DOMAIN-SUFFIX,hotmail.com,DIRECT
 DOMAIN-SUFFIX,outlook.com,DIRECT
 DOMAIN,outlook.office365.com,DIRECT

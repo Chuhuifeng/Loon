@@ -33,11 +33,17 @@ def download():
     os.makedirs(CACHE, exist_ok=True)
     for name, path in SOURCES.items():
         dst = os.path.join(CACHE, name + ".list")
-        with urllib.request.urlopen(f"{UPSTREAM}/{path}", timeout=60) as r:
-            data = r.read()
-        with open(dst, "wb") as f:
-            f.write(data)
-        print(f"下载 {name}.list（{data.count(chr(10).encode())} 行）")
+        try:
+            with urllib.request.urlopen(f"{UPSTREAM}/{path}", timeout=60) as r:
+                data = r.read()
+            with open(dst, "wb") as f:
+                f.write(data)
+            print(f"下载 {name}.list（{data.count(chr(10).encode())} 行）")
+        except Exception as e:
+            if os.path.exists(dst):
+                print(f"下载 {name}.list 失败（{type(e).__name__}），使用本地缓存")
+            else:
+                raise
 
 
 def load(name):
@@ -111,9 +117,6 @@ def build():
 
     # 2. 系统服务与国内 AI 直连
     direct = [
-        "DOMAIN-SUFFIX,icloud.com,DIRECT",
-        "DOMAIN-SUFFIX,push.apple.com,DIRECT",
-        "DOMAIN,amp-api-edge.apps.apple.com,DIRECT",
         "DOMAIN-SUFFIX,hotmail.com,DIRECT",
         "DOMAIN-SUFFIX,outlook.com,DIRECT",
         "DOMAIN,outlook.office365.com,DIRECT",
@@ -127,22 +130,26 @@ def build():
     ]
     write("local-direct.lsr",
           ["# 系统服务与国内 AI 直连",
-           "# Apple 推送 / iCloud / Apple Music API、Outlook 邮件、国内大模型"],
+           "# Outlook 邮件、国内大模型"],
           dedup(direct))
 
-    # 2b. Apple 全系域名直连
-    # 单独成文件：time.apple.com、weather-edge.apple.com 等未收录在国内域名表，
+    # 2b. Apple 全系域名直连（所有 Apple 相关规则集中在此文件）
+    # time.apple.com、weather-edge.apple.com、icloud-content.com 等未收录在国内域名表，
     # 会被 GEOIP,CN 判为境外而绕代理，这里整域直连。
     write("apple.lsr",
-          ["# Apple 全系域名直连",
-           "# 国内可直连 Apple 服务，走代理反而更慢"],
+          ["# Apple 全系域名直连（所有 Apple 相关规则集中于此）",
+           "# 国内可直连 Apple 服务，走代理反而更慢",
+           "# 覆盖：apple.com 全系、推送、iCloud、App Store、Apple Music、iCloud 内容 CDN"],
           ["DOMAIN-SUFFIX,apple.com,DIRECT",
+           "DOMAIN-SUFFIX,icloud.com,DIRECT",
            "DOMAIN-SUFFIX,itunes.com,DIRECT",
            "DOMAIN-SUFFIX,mzstatic.com,DIRECT",
            "DOMAIN-SUFFIX,apple-dns.net,DIRECT",
            "DOMAIN-SUFFIX,cdn-apple.com,DIRECT",
            "DOMAIN-SUFFIX,icloud-content.com,DIRECT",
-           "DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT"])
+           "DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT",
+           "DOMAIN-SUFFIX,aaplimg.com,DIRECT",
+           "DOMAIN,amp-api-edge.apps.apple.com,DIRECT"])
 
     # 3. 流媒体
     # 上游 TikTok 列表含 snssdk.com（抖音 / 今日头条的国内域名，国内应直连），
@@ -173,23 +180,37 @@ def build():
           dedup(to_lsr(load("Telegram"), "电报")))
 
     # 6. 国内直连：域名全量 + GEOIP 兜底
+    # 上游 ChinaMax 里的 Apple 域名剔除，统一由 apple.lsr 维护。
+    apple_keys = {"apple.com", "icloud.com", "itunes.com", "mzstatic.com", "aaplimg.com",
+                  "apple-dns.net", "cdn-apple.com", "apple-cloudkit.com", "icloud-content.com"}
     cn_raw = []
     for line in load("ChinaMax"):
         if re.match(r"^[A-Z-]+(,[A-Z-]+)?,", line):
+            key = line.split(",")[1].lstrip(".").lower() if "," in line else ""
+            if key in apple_keys:
+                continue
             cn_raw.append(line)
         else:
+            dom = line.lstrip(".").lower()
+            if dom in apple_keys:
+                continue
             cn_raw.append("DOMAIN-SUFFIX," + line.lstrip("."))
     write("cn.lsr",
           ["# 国内流量直连",
            "# 域名：blackmatrix7 ChinaMax_Domain 全量；末行 GEOIP,CN 兜底未收录的国内 IP",
-           "# 本文件应排在流媒体 / AI / 电报之后，避免抢占境外服务"],
+           "# 本文件应排在流媒体 / AI / 电报之后，避免抢占境外服务",
+           "# Apple 域名已剔除，统一见 apple.lsr"],
           dedup(to_lsr(cn_raw, "DIRECT")) + ["GEOIP,CN,DIRECT"])
 
     # 7. 国外通用
+    # 上游 Global 里含 USER-AGENT,com.apple.trustd*（Apple 证书信任守护进程），
+    # 不应走代理；剔除后由 Apple 域名规则接管（直连）。
+    glob = [r for r in load("Global") if "com.apple.trustd" not in r.lower()]
     write("global.lsr",
           ["# 国外常用服务",
-           "# 来源：blackmatrix7 ios_rule_script Global.list"],
-          dedup(to_lsr(load("Global"), "境外代理")))
+           "# 来源：blackmatrix7 ios_rule_script Global.list",
+           "# 已剔除 com.apple.trustd（Apple 进程，交 apple.lsr 直连）"],
+          dedup(to_lsr(glob, "境外代理")))
 
 
 if __name__ == "__main__":
