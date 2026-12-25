@@ -111,12 +111,7 @@ def build():
 
     # 2. 系统服务与国内 AI 直连
     direct = [
-        "DOMAIN-SUFFIX,apple.com,DIRECT",
         "DOMAIN-SUFFIX,icloud.com,DIRECT",
-        "DOMAIN-SUFFIX,itunes.com,DIRECT",
-        "DOMAIN-SUFFIX,mzstatic.com,DIRECT",
-        "DOMAIN-SUFFIX,apple-dns.net,DIRECT",
-        "DOMAIN-SUFFIX,cdn-apple.com,DIRECT",
         "DOMAIN-SUFFIX,push.apple.com,DIRECT",
         "DOMAIN,amp-api-edge.apps.apple.com,DIRECT",
         "DOMAIN-SUFFIX,hotmail.com,DIRECT",
@@ -134,6 +129,18 @@ def build():
           ["# 系统服务与国内 AI 直连",
            "# Apple 推送 / iCloud / Apple Music API、Outlook 邮件、国内大模型"],
           dedup(direct))
+
+    # 2b. Apple 全系域名直连
+    # 单独成文件：time.apple.com、weather-edge.apple.com 等未收录在国内域名表，
+    # 会被 GEOIP,CN 判为境外而绕代理，这里整域直连。
+    write("apple-direct.lsr",
+          ["# Apple 全系域名直连",
+           "# 国内可直连 Apple 服务，走代理反而更慢"],
+          ["DOMAIN-SUFFIX,apple.com,DIRECT",
+           "DOMAIN-SUFFIX,itunes.com,DIRECT",
+           "DOMAIN-SUFFIX,mzstatic.com,DIRECT",
+           "DOMAIN-SUFFIX,apple-dns.net,DIRECT",
+           "DOMAIN-SUFFIX,cdn-apple.com,DIRECT"])
 
     # 3. 流媒体
     stream = []
