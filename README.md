@@ -87,15 +87,20 @@ fallback 的健康检查不认「策略组」作为成员，会一路跳过香�
 
 ## 必须放在本地 [Rule] 的例外
 
-只有一条，因为无法用订阅实现：
+两条，因为无法用订阅实现：
 
 ```
 DOMAIN-SUFFIX,jsdelivr.net,DIRECT
+DOMAIN-SUFFIX,snssdk.com,DIRECT
 ```
 
-BoxJs 插件内置了 `DOMAIN-SUFFIX,cdn.jsdelivr.net` 指向策略组的规则，**插件规则优先级高于订阅规则**，
-导致 Loon 拉取本仓库订阅（也在 jsdelivr 上）时绕到代理，实测单次 30 秒以上。
+**jsdelivr.net**：BoxJs 插件内置了 `DOMAIN-SUFFIX,cdn.jsdelivr.net` 指向策略组的规则，
+**插件规则优先级高于订阅规则**，导致 Loon 拉取本仓库订阅时绕到代理，实测单次 30 秒以上。
 本地 `[Rule]` 优先级最高，可以压住插件规则，因此这条只能放在本地。
+
+**snssdk.com**：上游 TikTok 列表把它标成流媒体，但它是抖音 / 今日头条的国内接口域名，
+流媒体订阅排在 国内直连 之前会抢先命中，实测走代理单次 120–460 秒。
+本仓库已从 `streaming.lsr` 剔除并放进 `cn-extra.lsr`，重新订阅前先在本地加这条立即生效。
 
 本地 `[Rule]` 段其余内容只需要：
 
