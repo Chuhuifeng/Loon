@@ -105,7 +105,12 @@ def build():
 
     # 2. 系统服务与国内 AI 直连
     direct = [
+        "DOMAIN-SUFFIX,apple.com,DIRECT",
         "DOMAIN-SUFFIX,icloud.com,DIRECT",
+        "DOMAIN-SUFFIX,itunes.com,DIRECT",
+        "DOMAIN-SUFFIX,mzstatic.com,DIRECT",
+        "DOMAIN-SUFFIX,apple-dns.net,DIRECT",
+        "DOMAIN-SUFFIX,cdn-apple.com,DIRECT",
         "DOMAIN-SUFFIX,push.apple.com,DIRECT",
         "DOMAIN,amp-api-edge.apps.apple.com,DIRECT",
         "DOMAIN-SUFFIX,hotmail.com,DIRECT",
