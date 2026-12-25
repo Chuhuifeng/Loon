@@ -1,0 +1,5 @@
+# 反模拟定位漂移
+# Apple 联网时通过 gs-loc 校验真实位置，拦截后长距离虚拟定位不会被拉回，
+# 且不影响 Apple 地图正常使用。本文件订阅时须指定 policy=REJECT
+DOMAIN,gs-loc.apple.com,REJECT
+DOMAIN,gs-loc-cn.apple.com,REJECT

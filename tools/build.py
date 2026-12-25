@@ -85,7 +85,7 @@ def write(fname, header, rows):
 
 
 def build():
-    # 1. 局域网 / 保留地址 / Apple 定位校验
+    # 1. 局域网 / 保留地址
     private = [
         "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
         "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
@@ -94,14 +94,20 @@ def build():
         "IP-CIDR,224.0.0.0/4,DIRECT,no-resolve",
         "IP-CIDR,28.0.0.0/8,DIRECT,no-resolve",
         "IP-CIDR,198.18.0.0/15,DIRECT,no-resolve",
-        "DOMAIN,gs-loc.apple.com,REJECT",
-        "DOMAIN,gs-loc-cn.apple.com,REJECT",
     ]
     write("private.lsr",
-          ["# 局域网 / 保留地址 / Apple 定位校验",
+          ["# 局域网 / 保留地址",
            "# 来源：blackmatrix7 Lan.list + 手工补充",
-           "# 反定位漂移：拦截 Apple 网络定位校验，避免模拟定位被拉回"],
+           "# 订阅时 policy 参数会覆盖本文件策略，因此本文件只放 DIRECT 规则"],
           dedup(private + to_lsr(load("Lan"), "DIRECT")))
+
+    # 1b. 反定位漂移（必须单独订阅，policy=REJECT）
+    write("reject.lsr",
+          ["# 反模拟定位漂移",
+           "# Apple 联网时通过 gs-loc 校验真实位置，拦截后长距离虚拟定位不会被拉回，",
+           "# 且不影响 Apple 地图正常使用。本文件订阅时须指定 policy=REJECT"],
+          ["DOMAIN,gs-loc.apple.com,REJECT",
+           "DOMAIN,gs-loc-cn.apple.com,REJECT"])
 
     # 2. 系统服务与国内 AI 直连
     direct = [

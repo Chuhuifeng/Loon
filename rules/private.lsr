@@ -1,6 +1,6 @@
-# 局域网 / 保留地址 / Apple 定位校验
+# 局域网 / 保留地址
 # 来源：blackmatrix7 Lan.list + 手工补充
-# 反定位漂移：拦截 Apple 网络定位校验，避免模拟定位被拉回
+# 订阅时 policy 参数会覆盖本文件策略，因此本文件只放 DIRECT 规则
 IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
 IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
@@ -8,8 +8,6 @@ IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
 IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
 IP-CIDR,28.0.0.0/8,DIRECT,no-resolve
 IP-CIDR,198.18.0.0/15,DIRECT,no-resolve
-DOMAIN,gs-loc.apple.com,REJECT
-DOMAIN,gs-loc-cn.apple.com,REJECT
 DOMAIN,asusrouter.com,DIRECT
 DOMAIN,instant.arubanetworks.com,DIRECT
 DOMAIN,local.adguard.org,DIRECT
