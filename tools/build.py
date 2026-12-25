@@ -125,7 +125,7 @@ def build():
            "DOMAIN-SUFFIX,live.com,DIRECT"])
 
     # 2b. 国内 AI 直连
-    write("ai-cn.lsr",
+    write("ai-cn-direct.lsr",
           ["# 国内 AI 服务直连（豆包 / DeepSeek / 智谱 / Kimi）",
            "# 与 AI-海外 对称：海外 AI 走代理，国内 AI 走直连"],
           ["DOMAIN-SUFFIX,doubao.com,DIRECT",
