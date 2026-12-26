@@ -15,7 +15,7 @@
 | 微软邮件 | `微软邮件` | `DIRECT` | Outlook / Hotmail / Live |
 | 国内 AI | `国内AI` | `DIRECT` | 豆包 / DeepSeek / 智谱 / Kimi |
 | 流媒体 | `流媒体` | `流媒体` | YouTube / Netflix / Disney+ / Spotify / TikTok |
-| 海外 AI | `AI-海外` | `AI-海外` | OpenAI / Claude / Gemini |
+| 海外 AI | `AI-海外` | `AI-海外` | OpenAI / Claude / Gemini / xAI / Perplexity / Copilot / Cursor 等 |
 | Telegram | `电报` | `电报` | Telegram |
 | 国内流量 | `国内直连` | `DIRECT` | 11 万条国内域名 + `GEOIP,CN` 兜底 |
 | 其余境外流量 | `国外通用` | `境外代理` | 未匹配到的境外流量走 FINAL |
@@ -31,12 +31,12 @@
 ```
 rules/
 ├── reject.lsr         反模拟定位漂移（gs-loc 拦截，2 条）
-├── apple.lsr          Apple 全系域名直连（10 条）
-├── private.lsr        局域网 / 保留地址（144 条）
+├── apple.lsr          Apple 全系域名直连（12 条）
+├── private.lsr        局域网 / 保留地址（146 条）
 ├── ms.lsr             微软邮件直连（4 条）
 ├── ai-cn-direct.lsr          国内 AI 直连（6 条）
 ├── streaming.lsr      流媒体（1584 条）
-├── ai-overseas.lsr    海外 AI（51 条）
+├── ai-overseas.lsr    海外 AI（53 条）
 ├── telegram.lsr       Telegram（40 条）
 ├── cn.lsr             国内域名全量 + 手工补充 + GEOIP,CN（110428 条）
 └── global.lsr         国外常用服务（200 条）

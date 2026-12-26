@@ -100,6 +100,8 @@ def build():
         "IP-CIDR,224.0.0.0/4,DIRECT,no-resolve",
         "IP-CIDR,28.0.0.0/8,DIRECT,no-resolve",
         "IP-CIDR,198.18.0.0/15,DIRECT,no-resolve",
+        "DOMAIN,wpad,DIRECT",
+        "DOMAIN-SUFFIX,resolver.arpa,DIRECT",
     ]
     write("private.lsr",
           ["# 局域网 / 保留地址",
@@ -151,6 +153,8 @@ def build():
            "DOMAIN-SUFFIX,icloud-content.com,DIRECT",
            "DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT",
            "DOMAIN-SUFFIX,aaplimg.com,DIRECT",
+           "DOMAIN-SUFFIX,apple.cn,DIRECT",
+           "DOMAIN-SUFFIX,apple.com.cn,DIRECT",
            "DOMAIN,amp-api-edge.apps.apple.com,DIRECT"])
 
     # 3. 流媒体
@@ -166,12 +170,45 @@ def build():
           dedup(to_lsr(stream, "流媒体")))
 
     # 4. 海外 AI
+    # 上游 OpenAI 列表夹带若干通用第三方服务（支付 / 统计 / 身份 / 客服），
+    # 不属于 AI 专属，剔除后交 境外代理，避免这类请求占用 AI-海外 出口。
+    ai_generic = {"stripe.com", "cloudflareinsights.com", "algolia.net", "auth0.com",
+                  "identrust.com", "intercom.io", "intercomcdn.com", "launchdarkly.com",
+                  "featuregates.org", "observeit.net", "segment.io", "sentry.io",
+                  "usefathom.com", "datadoghq.com", "statsig.com", "statsigapi.net"}
     ai = []
     for name in ["OpenAI", "Claude", "Gemini"]:
-        ai += load(name)
+        for r in load(name):
+            low = r.lower()
+            if any(k in low for k in ai_generic):
+                continue
+            ai.append(r)
+    # 手工补充：上游三份列表未覆盖的海外 AI 服务（走 AI-海外 规避港台出口，
+    # 实测 grok.com 走香港 49-54 秒且被拒）
+    ai += [
+        "DOMAIN-SUFFIX,x.ai",
+        "DOMAIN-SUFFIX,grok.com",
+        "DOMAIN-SUFFIX,perplexity.ai",
+        "DOMAIN-SUFFIX,pplx.ai",
+        "DOMAIN-SUFFIX,poe.com",
+        "DOMAIN-SUFFIX,copilot.microsoft.com",
+        "DOMAIN-SUFFIX,cursor.com",
+        "DOMAIN-SUFFIX,cursor.sh",
+        "DOMAIN-SUFFIX,mistral.ai",
+        "DOMAIN-SUFFIX,meta.ai",
+        "DOMAIN-SUFFIX,huggingface.co",
+        "DOMAIN-SUFFIX,hf.co",
+        "DOMAIN-SUFFIX,character.ai",
+        "DOMAIN-SUFFIX,midjourney.com",
+        "DOMAIN-SUFFIX,openrouter.ai",
+        "DOMAIN-SUFFIX,groq.com",
+        "DOMAIN-SUFFIX,replicate.com",
+        "DOMAIN-SUFFIX,together.ai",
+    ]
     write("ai-overseas.lsr",
-          ["# 海外 AI：OpenAI / Claude / Gemini",
-           "# 来源：blackmatrix7 ios_rule_script（合并去重）",
+          ["# 海外 AI：OpenAI / Claude / Gemini + 手工补充的 xAI / Perplexity / Poe / Copilot / Cursor 等",
+           "# 来源：blackmatrix7 ios_rule_script（合并去重）+ 手工补充",
+           "# 已剔除 stripe / auth0 / sentry 等通用第三方服务，见 境外代理",
            "# 策略组 AI-海外 只含美国 / 日本 / 新加坡出口，规避港台节点风控"],
           dedup(to_lsr(ai, "AI-海外")))
 

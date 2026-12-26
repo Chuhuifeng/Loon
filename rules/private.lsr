@@ -8,6 +8,8 @@ IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
 IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
 IP-CIDR,28.0.0.0/8,DIRECT,no-resolve
 IP-CIDR,198.18.0.0/15,DIRECT,no-resolve
+DOMAIN,wpad,DIRECT
+DOMAIN-SUFFIX,resolver.arpa,DIRECT
 DOMAIN,asusrouter.com,DIRECT
 DOMAIN,instant.arubanetworks.com,DIRECT
 DOMAIN,local.adguard.org,DIRECT
