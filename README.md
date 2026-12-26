@@ -12,7 +12,7 @@
 | 反定位拦截 | `反定位拦截` | `REJECT` | 拦截 `gs-loc`，避免虚拟定位被拉回 |
 | Apple 全系 | `Apple直连` | `DIRECT` | 所有 Apple 域名集中在此 |
 | 局域网 / 保留地址 | `局域网与保留地址` | `DIRECT` | 内网、回环、组播等 |
-| 微软邮件 | `微软邮件` | `DIRECT` | Outlook / Hotmail / Live |
+| 微软邮件 | `微软邮件` | `DIRECT` | Outlook / Hotmail / Live + Microsoft 登录与账户 |
 | 国内 AI | `国内AI` | `DIRECT` | 豆包 / DeepSeek / 智谱 / Kimi |
 | 流媒体 | `流媒体` | `流媒体` | YouTube / Netflix / Disney+ / Spotify / TikTok |
 | 海外 AI | `AI-海外` | `AI-海外` | OpenAI / Claude / Gemini / xAI / Perplexity / Copilot / Cursor 等 |
@@ -33,7 +33,7 @@ rules/
 ├── reject.lsr         反模拟定位漂移（gs-loc 拦截，2 条）
 ├── apple.lsr          Apple 全系域名直连（12 条）
 ├── private.lsr        局域网 / 保留地址（146 条）
-├── ms.lsr             微软邮件直连（4 条）
+├── ms.lsr             微软邮件与账户登录直连（10 条）
 ├── ai-cn-direct.lsr          国内 AI 直连（6 条）
 ├── streaming.lsr      流媒体（1584 条）
 ├── ai-overseas.lsr    海外 AI（53 条）

@@ -117,14 +117,21 @@ def build():
           ["DOMAIN,gs-loc.apple.com,REJECT",
            "DOMAIN,gs-loc-cn.apple.com,REJECT"])
 
-    # 2. 微软邮件直连
+    # 2. 微软邮件与账户登录直连
     write("ms.lsr",
-          ["# 微软邮件直连（Outlook / Hotmail / Live）",
-           "# 实测经代理反而慢，国内直连更稳"],
+          ["# 微软邮件与账户登录直连（Outlook / Hotmail / Live / Microsoft 登录与账户）",
+           "# 实测经代理反而慢，国内直连更稳",
+           "# 登录/账户域名：login.microsoftonline.com、account.microsoft.com、msauth/msftauth CDN"],
           ["DOMAIN-SUFFIX,hotmail.com,DIRECT",
            "DOMAIN-SUFFIX,outlook.com,DIRECT",
            "DOMAIN,outlook.office365.com,DIRECT",
-           "DOMAIN-SUFFIX,live.com,DIRECT"])
+           "DOMAIN-SUFFIX,live.com,DIRECT",
+           "DOMAIN-SUFFIX,microsoftonline.com,DIRECT",
+           "DOMAIN,account.microsoft.com,DIRECT",
+           "DOMAIN,login.microsoft.com,DIRECT",
+           "DOMAIN,login.windows.net,DIRECT",
+           "DOMAIN-SUFFIX,msauth.net,DIRECT",
+           "DOMAIN-SUFFIX,msftauth.net,DIRECT"])
 
     # 2b. 国内 AI 直连
     write("ai-cn-direct.lsr",
