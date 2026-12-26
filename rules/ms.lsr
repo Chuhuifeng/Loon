@@ -4,6 +4,7 @@
 DOMAIN-SUFFIX,hotmail.com,DIRECT
 DOMAIN-SUFFIX,outlook.com,DIRECT
 DOMAIN,outlook.office365.com,DIRECT
+DOMAIN,outlook.office.com,DIRECT
 DOMAIN-SUFFIX,live.com,DIRECT
 DOMAIN-SUFFIX,microsoftonline.com,DIRECT
 DOMAIN,account.microsoft.com,DIRECT

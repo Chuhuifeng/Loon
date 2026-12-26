@@ -33,7 +33,7 @@ rules/
 ├── reject.lsr         反模拟定位漂移（gs-loc 拦截，2 条）
 ├── apple.lsr          Apple 全系域名直连（12 条）
 ├── private.lsr        局域网 / 保留地址（146 条）
-├── ms.lsr             微软邮件与账户登录直连（10 条）
+├── ms.lsr             微软邮件与账户登录直连（11 条）
 ├── ai-cn-direct.lsr          国内 AI 直连（6 条）
 ├── streaming.lsr      流媒体（1584 条）
 ├── ai-overseas.lsr    海外 AI（53 条）
