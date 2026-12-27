@@ -247,10 +247,11 @@ def build():
            "# 域名：blackmatrix7 ChinaMax_Domain 全量；末行 GEOIP,CN 兜底未收录的国内 IP",
            "# 本文件应排在流媒体 / AI / 电报之后，避免抢占境外服务",
            "# Apple 域名已剔除，统一见 apple.lsr",
-           "# 末尾两条为手工补充：AWS 中国区、抖音/头条接口域名"],
+           "# 末尾手工补充：AWS 中国区、抖音/头条接口域名、NTP 校时"],
           dedup(to_lsr(cn_raw, "DIRECT")) + [
               "DOMAIN-SUFFIX,amazonaws.com.cn,DIRECT",
               "DOMAIN-SUFFIX,snssdk.com,DIRECT",
+              "DOMAIN-SUFFIX,ntp.org.cn,DIRECT",
               "GEOIP,CN,DIRECT"])
 
     # 7. 国外通用
