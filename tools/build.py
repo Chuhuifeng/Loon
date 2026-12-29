@@ -102,6 +102,7 @@ def build():
         "IP-CIDR,198.18.0.0/15,DIRECT,no-resolve",
         "DOMAIN,wpad,DIRECT",
         "DOMAIN-SUFFIX,resolver.arpa,DIRECT",
+        "DOMAIN-SUFFIX,local,DIRECT",
     ]
     write("private.lsr",
           ["# 局域网 / 保留地址",
